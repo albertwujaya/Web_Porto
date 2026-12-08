@@ -52,6 +52,7 @@ h1,h2,h3{color:#fff;letter-spacing:-.03em}
 
   <!-- BACKGROUND SPIN WHEEL (RIGHT SIDE, TRANSLUCENT SPOTLIGHT) -->
   <div id="stage" aria-hidden="true" class="pointer-events-none select-none absolute top-1/2 -translate-y-1/2 -right-44 sm:-right-32 lg:-right-24 xl:-right-12 w-[500px] sm:w-[620px] lg:w-[700px] aspect-square opacity-50 lg:opacity-90">
+    <div id="wheel-hit" class="pointer-events-auto cursor-pointer absolute left-0 top-[22%] w-[42%] h-[56%] rounded-full z-20"></div>
     <div class="wheel-mask w-full h-full">
       <svg viewBox="0 0 400 400" class="w-full h-full" style="overflow:visible">
         <defs>
@@ -73,8 +74,8 @@ h1,h2,h3{color:#fff;letter-spacing:-.03em}
     </div>
   </div>
 
-  <div id="hero" class="relative z-10 w-full max-w-6xl mx-auto px-5 grid lg:grid-cols-12 gap-10 items-center">
-    <div class="lg:col-span-7">
+  <div id="hero" class="relative z-10 pointer-events-none w-full max-w-6xl mx-auto px-5 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-7 pointer-events-auto">
       <span class="tag inline-block mb-6">Creative Technologist · Open to work</span>
       <h1 class="text-5xl sm:text-6xl xl:text-7xl font-extrabold leading-[1.02]">Building digital products across design &amp; engineering.</h1>
       <p class="mt-6 text-lg max-w-md leading-relaxed">I turn complex ideas into fast, precise interfaces. Frontend, systems and a little motion, shipped end to end.</p>
@@ -85,7 +86,7 @@ h1,h2,h3{color:#fff;letter-spacing:-.03em}
     </div>
 
     <div class="lg:col-span-5 flex lg:justify-end">
-      <div id="info" class="glass rounded-2xl p-5 w-full max-w-[380px] transition-opacity duration-300" style="background:rgba(14,14,17,.62)">
+      <div id="info" class="glass rounded-2xl p-5 w-full max-w-[380px] opacity-0 translate-y-2 pointer-events-none transition-all duration-300" style="background:rgba(14,14,17,.78)">
         <div class="flex items-center justify-between mb-2">
           <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span><h3 id="it" class="text-white font-semibold text-base"></h3></div>
           <span id="hubnum" class="text-xs font-bold tracking-widest text-zinc-400">01</span>
@@ -175,20 +176,35 @@ fields.forEach((f,i)=>{
   g.innerHTML=`<text y="-6" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="9" font-weight="700" letter-spacing="1.5">0${i+1}</text><text y="11" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">${f.s}</text>`;
   wheel.appendChild(g);
 });
-let cur=0,rot=0,timer=null,hover=false;
+let cur=0,rot=0,timer=null,hover=false,hideTimer=null;
 const info=document.getElementById('info');
+const hit=document.getElementById('wheel-hit');
 function show(i){
   const f=fields[i];
-  info.style.opacity=0;
-  setTimeout(()=>{
-    document.getElementById('it').textContent=f.t;
-    document.getElementById('id').textContent=f.d;
-    document.getElementById('itools').innerHTML=f.k.map(k=>`<span class="tag">${k}</span>`).join('');
-    document.getElementById('hubnum').textContent='0'+(i+1)+' / 0'+N;
-    info.style.opacity=1;
-  },200);
+  document.getElementById('it').textContent=f.t;
+  document.getElementById('id').textContent=f.d;
+  document.getElementById('itools').innerHTML=f.k.map(k=>`<span class="tag">${k}</span>`).join('');
+  document.getElementById('hubnum').textContent='0'+(i+1)+' / 0'+N;
   wheel.querySelectorAll('.seg').forEach(s=>s.classList.toggle('a',+s.dataset.i===i));
 }
+function setInfoVisible(visible){
+  clearTimeout(hideTimer);
+  if(visible){
+    hover=true;
+    info.classList.remove('opacity-0','translate-y-2','pointer-events-none');
+    info.classList.add('opacity-100','translate-y-0','pointer-events-auto');
+  }else{
+    hideTimer=setTimeout(()=>{
+      hover=false;
+      info.classList.add('opacity-0','translate-y-2','pointer-events-none');
+      info.classList.remove('opacity-100','translate-y-0','pointer-events-auto');
+    },80);
+  }
+}
+hit.addEventListener('mouseenter',()=>setInfoVisible(true));
+hit.addEventListener('mouseleave',()=>setInfoVisible(false));
+info.addEventListener('mouseenter',()=>setInfoVisible(true));
+info.addEventListener('mouseleave',()=>setInfoVisible(false));
 function go(i){
   const target=-90-(i*A+A/2);
   const delta=(((target-rot)%360)+360)%360;
@@ -198,8 +214,6 @@ function go(i){
   cur=i;show(i);
 }
 function restart(){clearInterval(timer);timer=setInterval(()=>{if(!hover)go((cur+1)%N)},4200)}
-info.addEventListener('mouseenter',()=>hover=true);
-info.addEventListener('mouseleave',()=>hover=false);
 rot=-90-A/2;wheel.style.transition='none';wheel.style.transform=`rotate(${rot}deg)`;
 requestAnimationFrame(()=>requestAnimationFrame(()=>wheel.style.transition=''));
 show(0);restart();
