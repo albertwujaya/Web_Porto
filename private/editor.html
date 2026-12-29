@@ -7,16 +7,14 @@
 #thumb{width:100px;vertical-align:middle;margin-right:12px}
 #clear,#edit,#feedback{color:var(--accent)}
 #remove{color:var(--accent)}
-#editor hr{border:0;border-top:1px solid var(--line);margin:22px 0}
-#editor .btn{padding:10px 15px}
 
-.adminBar{display:flex;justify-content:center;gap:16px;padding:12px;background:var(--surface)}
+.adminBar{display:flex;justify-content:center;padding:12px;background:var(--surface)}
 #edit{color:var(--bg)}
 </style>
-<aside class="adminBar"><button class="btn primary" id="edit">Edit projects</button><form method="post" action="/api/admin?logout=1"><button class="btn">Sign out</button></form></aside>
+<aside class="adminBar"><button class="btn primary" id="edit">Edit projects</button></aside>
 <dialog id="editor" aria-labelledby="editorTitle">
 <div class="row"><h3 id="editorTitle">Edit projects</h3><button class="close" id="done" aria-label="Close editor">✕</button></div>
-<p>Apply each project before switching. Download the updated HTML before closing the page. Your original file stays unchanged.</p>
+<p>Saving writes to index.html and images/ in your repository. Commit and push to publish.</p>
 <label>Choose a project<select id="selection"></select></label>
 <form id="projectForm">
 <label>Title<input name="name" required maxlength="90"></label>
@@ -26,25 +24,23 @@
 <label>Project link (optional)<input type="url" pattern="https?://.+" name="url" placeholder="https://"></label>
 <label>Cover image<input type="file" accept="image/png,image/jpeg,image/webp" name="cover"></label>
 <img id="thumb" hidden alt="Cover preview"><button id="clear" type="button">Clear image</button>
-<label>Artwork when no image is uploaded<select name="style"><option value="0">Orbit dashboard</option><option value="1">Forma logo</option><option value="2">Pulse chart</option><option value="3">Amber sphere</option></select></label>
+<label>Artwork when no image is uploaded<select name="style"><option value="0">Orbit dashboard</option><option value="1">Forma logo</option><option value="2">Pulse chart</option><option value="3">Aura conversation</option></select></label>
 <label><input name="concept" type="checkbox"> Label as a concept</label>
-<div class="row"><button class="btn primary" id="apply">Apply changes</button><button type="button" id="remove">Remove project</button></div>
+<p role="status" id="feedback"></p>
+<div class="row"><button class="btn primary" id="apply">Save project</button><button type="button" id="remove">Remove project</button></div>
 </form>
-<hr><p role="status" id="feedback"></p>
-<button id="download" class="btn">Download updated site ↓</button>
 </dialog>
 
 <script>
 {
  const editor=$('#editor'), form=$('#projectForm'), fields=form.elements;
  const select=$('#selection');
- let selected=0,picture='';
+ let selected=0,picture='',dirty=false;
 
- $('#edit').onclick=()=>{loadProject(0);editor.showModal()};
- $('#edit').click();
+ $('#edit').onclick=()=>editor.showModal();
  $('#done').onclick=()=>editor.close();
  function loadProject(index){
-  selected=index;
+  selected=index;dirty=false;
   select.replaceChildren(...items.map((p,i)=>new Option(p.name,i)),new Option('+ Add project',items.length));
   select.value=index;
   const item=items[index]||{style:3};
@@ -58,8 +54,11 @@
   $('#thumb').src=picture||'';
   $('#thumb').hidden=!picture;
  }
- select.onchange=()=>loadProject(+select.value);
- $('#clear').onclick=()=>{picture='';fields.cover.value='';$('#thumb').hidden=true;$('#clear').hidden=true};
+ const discard=()=>!dirty||confirm('Discard your unsaved changes to this project?');
+ select.onchange=()=>{if(discard())loadProject(+select.value);else select.value=selected};
+ form.oninput=()=>{dirty=true};
+ window.addEventListener('beforeunload',event=>{if(dirty)event.preventDefault()});
+ $('#clear').onclick=()=>{dirty=true;picture='';fields.cover.value='';$('#thumb').hidden=true;$('#clear').hidden=true};
  fields.cover.onchange=async()=>{
   const file=fields.cover.files[0];if(!file)return;
   $('#apply').disabled=select.disabled=true;
@@ -74,30 +73,32 @@
   }catch{fields.cover.value='';$('#feedback').textContent='Choose a valid PNG, JPEG or WebP image.'}
   finally{$('#apply').disabled=select.disabled=false}
  };
+ async function save(next,index,message){
+  $('#apply').disabled=$('#remove').disabled=select.disabled=true;
+  try{
+   const response=await fetch('/save',{method:'POST',body:JSON.stringify(next)});
+   if(!response.ok)throw Error(await response.text());
+   items=await response.json();
+   render();loadProject(index);
+   $('#feedback').textContent=message;
+  }catch(error){
+   $('#remove').disabled=!items[selected]||items.length===1;
+   $('#feedback').textContent='Not saved: '+error.message+' (is edit.cjs still running?)';
+  }finally{$('#apply').disabled=select.disabled=false}
+ }
  $('#remove').onclick=()=>{
-  if(confirm('Remove this project from your draft?')){
-   items.splice(selected,1);loadProject(0);render();
-  }
+  if(confirm('Remove this project and save?'))save(items.toSpliced(selected,1),0,'Project removed.');
  };
  form.onsubmit=e=>{
   e.preventDefault();
   const p={};
   for(const key of ['name','type','description','tools','url'])p[key]=fields.namedItem(key).value.trim();
   if(!p.name||!p.type||!p.description){$('#feedback').textContent='Fill in the title, category and description.';return}
-  items[selected]={...p,concept:fields.concept.checked,style:+fields.style.value,image:picture};
-  render();loadProject(selected);
-  $('#feedback').textContent='Applied to preview. Download the site to keep your changes.';
+  const next=[...items];
+  next[selected]={...p,concept:fields.concept.checked,style:+fields.style.value,image:picture};
+  save(next,selected,'Saved. Commit and push to publish.');
  };
- $('#download').onclick=async()=>{
-  const response=await fetch('/index.html',{cache:'no-store'});
-  if(!response.ok){$('#feedback').textContent='Could not load the public page. Please retry.';return}
-  const originalPage=await response.text();
-  const source=originalPage.replace(/(<script id="portfolioData" type="application\/json">)[\s\S]*?(<\/script>)/,(_,start,end)=>start+JSON.stringify(items).replaceAll('<','\\u003c')+end);
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([source],{type:'text/html;charset=utf-8'}));
-  a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
- };
+ loadProject(0);
+ $('#edit').click();
 }
-
-window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
 </script>

@@ -1,8 +1,4 @@
 {
   "buildCommand": "node build.cjs",
-  "outputDirectory": "public",
-  "functions": {
-    "api/admin.js": { "includeFiles": "{index.html,private/editor.html}" }
-  },
-  "rewrites": [{ "source": "/admin", "destination": "/api/admin" }]
+  "outputDirectory": "public"
 }
