@@ -351,18 +351,20 @@ const fields=[
 ];
 $('#skills').innerHTML=fields.map((field,i)=>`<details ${i===0?'open':''}><summary>${field.t}</summary><p>${field.d}</p><div class="tags">${field.k.join(' · ')}</div></details>`).join('');
 const projects=[
- ['Orbit','Finance dashboard','React · TypeScript','A portfolio overview that brings balances and performance into one view. The chart puts short-term changes in the context of the full account history.',
+ ['Orbit','Finance dashboard','React · TypeScript','Import a CSV of transactions, in US dollars or rupiah, and see your balance over a month, a year or all time. A strip under the chart shows where that period sits in your full history. The file never leaves your browser.',
  `<div class="panel"><div class="row"><b>Orbit</b><span><i>Overview</i><i>Assets</i><i>Activity</i></span></div>Total balance<strong>$48,260</strong>
  <svg viewBox="0 0 360 120"><path stroke="var(--line)" d="M0 30H360M0 60H360M0 90H360"/><path fill="var(--accent)" fill-opacity=".14" d="M0 94 15 83 26 88 35 67 47 69 59 54 72 67 94 61 110 75 124 65 134 70 143 55 152 58 167 28 182 41 195 32 220 57 234 43 245 50 262 24 273 28 285 16 310 39 322 27 336 32 347 15 360 6V130H0"/>
- <path fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" d="M0 94 15 83 26 88 35 67 47 69 59 54 72 67 94 61 110 75 124 65 134 70 143 55 152 58 167 28 182 41 195 32 220 57 234 43 245 50 262 24 273 28 285 16 310 39 322 27 336 32 347 15 360 6"/></svg></div>`],
+ <path fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" d="M0 94 15 83 26 88 35 67 47 69 59 54 72 67 94 61 110 75 124 65 134 70 143 55 152 58 167 28 182 41 195 32 220 57 234 43 245 50 262 24 273 28 285 16 310 39 322 27 336 32 347 15 360 6"/></svg></div>`,
+ 'https://orbit-rho-topaz-79.vercel.app/'],
  ['Forma','Design system','Figma · UI/UX Design','A shared visual language for internal tools. Reusable components define how forms, tables and navigation behave across different products.','<div class="forma"><i></i>Forma</div>'],
  ['Pulse','Live analytics','Node.js · APIs','A dashboard for monitoring a live stream of API events. A compact activity chart makes traffic spikes easy to spot alongside the current event count.',
- `<div class="panel"><div class="row"><b>Pulse</b><span>Last 18 minutes</span></div>Events per minute<strong>12,048</strong><div class="bars">${[23,38,23,49,64,45,30,52,82,71,53,78,46,62,98,83,74,92].map(n=>'<i'+(n>90?' class="spike"':'')+' style="height:'+n+'%"></i>').join('')}</div></div>`],
+ `<div class="panel"><div class="row"><b>Pulse</b><span>Last 18 minutes</span></div>Events per minute<strong>12,048</strong><div class="bars">${[23,38,23,49,64,45,30,52,82,71,53,78,46,62,98,83,74,92].map(n=>'<i'+(n>90?' class="spike"':'')+' style="height:'+n+'%"></i>').join('')}</div></div>`,
+ 'https://albertwujaya.github.io/pulse/'],
  ['Aura','AI assistant','Python · Three.js','A conversational interface that uses motion to signal when the assistant is listening, processing a question or ready to respond.',
  `<div class="chat"><p class="ask">Move my 3 pm call to Thursday</p><p>Thursday at 3 pm is free. Shall I move it?</p>
  <div class="row"><span class="on"><span class="wave">${[30,60,100,45,80,35,65,25].map(n=>'<i style="height:'+n+'%"></i>').join('')}</span>Listening</span><span>Processing</span><span>Ready</span></div></div>`]
 ];
-const samples=projects.map(([name,type,tools,description],style)=>({name,type,tools,description,style,concept:true}));
+const samples=projects.map(([name,type,tools,description,,url],style)=>({name,type,tools,description,style,url,concept:!url}));
 const data=$('#portfolioData');
 let items=JSON.parse(data.textContent) || samples;
 const dialog=$('#projectDialog');
