@@ -355,7 +355,8 @@ const projects=[
  `<div class="panel"><div class="row"><b>Pulse</b><span>To 29 Dec 2026</span></div>Premier League goals<strong>475</strong><div class="bars">${[20,29,20,21,20,17,27,19,36,27,33,34,18,26,22,22,26,58].map(n=>'<i'+(n===58?' class="spike"':'')+' style="height:'+n/58*100+'%"></i>').join('')}</div></div>`,
  'https://albertwujaya.github.io/pulse/'],
  ['Absensi Dokter','Attendance system','PHP · MariaDB','A web app, in Indonesian, that records when doctors start and finish their clinic hours. It produces daily, weekly and monthly reports with Excel export, and every correction needs a reason and keeps the original times. Built with another developer.',
- `<div class="panel"><div class="row"><b>Absen hari ini</b><span>09:42</span></div><div class="roster">${[['dr. Ratna Wijaya','07:56','Tepat waktu'],['dr. Bima Santoso','08:14','Terlambat'],['dr. Sari Lestari','08:58','Tepat waktu'],['dr. Yoga Pratama','','Belum absen']].map(([who,time,state])=>`<div${state==='Terlambat'?' class="late"':''}><span>${who}</span><span>${time}</span><span>${state}</span></div>`).join('')}</div></div>`]
+ `<div class="panel"><div class="row"><b>Absen hari ini</b><span>09:42</span></div><div class="roster">${[['dr. Ratna Wijaya','07:56','Tepat waktu'],['dr. Bima Santoso','08:14','Terlambat'],['dr. Sari Lestari','08:58','Tepat waktu'],['dr. Yoga Pratama','','Belum absen']].map(([who,time,state])=>`<div${state==='Terlambat'?' class="late"':''}><span>${who}</span><span>${time}</span><span>${state}</span></div>`).join('')}</div></div>`,
+ 'https://github.com/rahif123/absensi-dokter']
 ];
 const samples=projects.map(([name,type,tools,description,,url],style)=>({name,type,tools,description,style,url}));
 const data=$('#portfolioData');
@@ -384,7 +385,7 @@ function render(){
     if(url && /^https?:\/\//i.test(url)){
       const link=document.createElement('a');
       link.className='btn primary';link.href=url;link.target='_blank';link.rel='noopener';
-      link.textContent='Visit project';$('#detail').append(link);
+      link.textContent=/^https:\/\/github\.com\//i.test(url)?'View code':'Visit project';$('#detail').append(link);
     }
     dialog.showModal();
   };
