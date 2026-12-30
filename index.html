@@ -177,6 +177,8 @@ h2{font-size:40px;line-height:1.15;letter-spacing:-.02em}
 .card:hover .launch{background:var(--text);color:var(--bg)}
 .card:focus-visible{border-radius:16px}
 .name,summary{display:block;font-size:20px;line-height:28px;font-weight:500}
+/* An odd last card fills its row instead of leaving a gap. */
+@media(min-width:768px){.card:last-child:nth-child(odd){grid-column:1/-1}.card:last-child:nth-child(odd) .preview{aspect-ratio:3.25}.card:last-child:nth-child(odd) img{object-position:50% 28%}}
 small{color:var(--quiet);font-size:14px;line-height:20px}
 
 /* Covers: drawn ones get one brand colour each, so they read as a set. */
@@ -186,8 +188,7 @@ small{color:var(--quiet);font-size:14px;line-height:20px}
 .one{background:var(--text)}
 .two{background:var(--raised)}
 .three{background:var(--surface)}
-.four,.five{background:var(--surface)}
-.six{background:var(--text)}
+.four{background:var(--surface)}
 .panel{position:absolute;top:12%;bottom:-16px;width:80%;background:var(--bg);color:var(--text);border-radius:12px;padding:4cqw;font-size:max(11px,2.2cqw);line-height:1.5;font-variant-numeric:tabular-nums}
 .panel .row{margin:0 0 4cqw}
 .panel .row span{display:flex;gap:3cqw;opacity:.64}
@@ -349,11 +350,15 @@ const fields=[
  {t:"Machine learning",d:"Predicting late deliveries on simulated shipments, with checks that stop training when the data gives away the answer",k:["LightGBM","scikit-learn","Polars"]},
  {t:"Causal inference",d:"Measuring how price really affects sales in a simulated coffee market, then finding more profitable prices",k:["statsmodels","pandas","LightGBM"]},
  {t:"Data visualisation",d:"Orbit charts your balance over time, and Pulse charts every Premier League goal by the minute",k:["React","TypeScript","JavaScript"]},
- {t:"Backend and databases",d:"Attendance records and Excel reports in Absensi Dokter, and the server that runs the shared world in Genesis",k:["PHP","MariaDB","Node.js","SQLite"]},
- {t:"Games and 3D",d:"Genesis, an online action RPG that plays in the browser and in a Godot client",k:["Godot","Three.js","Blender"]}
+ {t:"Backend and databases",d:"Attendance records and Excel reports in Absensi Dokter, and the server that runs the shared world in Project Genesis",k:["PHP","MariaDB","Node.js","SQLite"]},
+ {t:"Games and 3D",d:"Project Genesis, an online action RPG that began in the browser and now runs in Godot",k:["Godot","Three.js","Blender"]}
 ];
 $('#skills').innerHTML=fields.map((field,i)=>`<details ${i===0?'open':''}><summary>${field.t}</summary><p>${field.d}</p><div class="tags">${field.k.join(' · ')}</div></details>`).join('');
 const projects=[
+ ['IndoMacro','Economic forecasting','Python · FastAPI · React','Forecasts Indonesia’s growth, inflation, rupiah rate and five other indicators from World Bank data, and lets you try scenarios such as a weaker rupiah. Three kinds of model are tested only on years they have not seen. For the rupiah, the best one missed by 1.9% on average over the last eight years.',
+ `<div class="panel"><div class="row"><b>IndoMacro</b><span>Forecast to 2030</span></div>Rupiah per US dollar, 2025<strong>16,478</strong><div class="key"><i>Actual</i><i>Forecast, 80% range</i></div>
+ <svg viewBox="0 0 360 120"><path stroke="var(--line)" d="M0 40H360M0 80H360M0 120H360"/><path fill="var(--quiet)" fill-opacity=".3" d="M270 42 288 25 306 13 324 11 342 8 360 6 360 70 342 69 324 67 306 63 288 62Z"/><g fill="none" stroke-width="2" stroke-linejoin="round"><path stroke="var(--quiet)" d="M270 42 288 38 306 34 324 30 342 26 360 21"/><path stroke="var(--accent)" d="M0 110 18 113 36 107 54 97 72 84 90 70 108 71 126 70 144 62 162 63 180 59 198 62 216 57 234 53 252 47 270 42"/></g></svg></div>`,
+ 'https://github.com/albertwujaya/indomacro-forecast'],
  ['Customer Lifetime Value','Statistical modelling','Python · SciPy','Predicts how often customers will order again and what they are worth. The models are written from scratch. They came within 2% on simulated customers but fell 23% short on real retail orders, and the report shows where they miss.',
  `<div class="panel"><div class="row"><b>Repeat orders</b><span>Next 26 weeks</span></div>Real customers<strong>2,224</strong><div class="key"><i>Actual</i><i>Predicted</i></div>
  <svg viewBox="0 0 360 120"><path stroke="var(--line)" d="M0 40H360M0 80H360M0 120H360"/><g fill="none" stroke-width="2" stroke-linejoin="round"><path stroke="var(--quiet)" d="M0 112 51 107 103 99 154 93 206 83 257 77 309 64 360 16"/><path stroke="var(--accent)" d="M0 109 51 101 103 90 154 81 206 77 257 68 309 59 360 1"/></g></svg></div>`,
@@ -366,13 +371,13 @@ const projects=[
  <svg viewBox="0 0 360 120"><path stroke="var(--line)" d="M0 30H360M0 60H360M0 90H360"/><path fill="var(--accent)" fill-opacity=".14" d="M0 94 15 83 26 88 35 67 47 69 59 54 72 67 94 61 110 75 124 65 134 70 143 55 152 58 167 28 182 41 195 32 220 57 234 43 245 50 262 24 273 28 285 16 310 39 322 27 336 32 347 15 360 6V130H0"/>
  <path fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" d="M0 94 15 83 26 88 35 67 47 69 59 54 72 67 94 61 110 75 124 65 134 70 143 55 152 58 167 28 182 41 195 32 220 57 234 43 245 50 262 24 273 28 285 16 310 39 322 27 336 32 347 15 360 6"/></svg></div>`,
  'https://orbit-rho-topaz-79.vercel.app/'],
- ['Genesis','Online action RPG','Godot · Three.js · Node.js','A dark fantasy world where three factions fight over ore, castles and trade routes. One Node.js server runs the same world for two clients, one in the browser and one in Godot. Still in development.','<img src="images/genesis.webp" alt="" loading="lazy">'],
  ['Pulse','Live analytics','JavaScript · APIs','Every Premier League goal this season, charted by the minute it was scored. A live league table and match timelines update as games are played.',
  `<div class="panel"><div class="row"><b>Pulse</b><span>To 29 Dec 2026</span></div>Premier League goals<strong>475</strong><div class="bars">${[20,29,20,21,20,17,27,19,36,27,33,34,18,26,22,22,26,58].map(n=>'<i'+(n===58?' class="spike"':'')+' style="height:'+n/58*100+'%"></i>').join('')}</div></div>`,
  'https://albertwujaya.github.io/pulse/'],
  ['Absensi Dokter','Attendance system','PHP · MariaDB','A web app, in Indonesian, that records when doctors start and finish their clinic hours. It produces daily, weekly and monthly reports with Excel export, and every correction needs a reason and keeps the original times. Built with another developer.',
  `<div class="panel"><div class="row"><b>Absen hari ini</b><span>09:42</span></div><div class="roster">${[['dr. Ratna Wijaya','07:56','Tepat waktu'],['dr. Bima Santoso','08:14','Terlambat'],['dr. Sari Lestari','08:58','Tepat waktu'],['dr. Yoga Pratama','','Belum absen']].map(([who,time,state])=>`<div${state==='Terlambat'?' class="late"':''}><span>${who}</span><span>${time}</span><span>${state}</span></div>`).join('')}</div></div>`,
- 'https://github.com/rahif123/absensi-dokter']
+ 'https://github.com/rahif123/absensi-dokter'],
+ ['Project Genesis','Online action RPG','Godot · Node.js · Blender','A dark fantasy world where three factions fight over castles, towns and trade routes. You pick one of six races, ride between towns and take on quests and dungeons. A Node.js server runs the shared world and a Godot client draws it. Still in development.','<img src="images/genesis.webp" alt="" loading="lazy">']
 ];
 const samples=projects.map(([name,type,tools,description,,url],style)=>({name,type,tools,description,style,url}));
 const data=$('#portfolioData');
@@ -389,7 +394,7 @@ function render(){
  items.forEach(({name,type,tools,description,style,concept,url,image})=>{
   const card=document.createElement('button');
   const art=projects[style][4];
-  const preview=`<div aria-hidden="true" class="preview ${['five','six','one','two','three','four'][style]}">${image?'<img alt="" loading="lazy">':art}</div>`;
+  const preview=`<div aria-hidden="true" class="preview ${['one','four','four','one','three','four','two'][style]}">${image?'<img alt="" loading="lazy">':art}</div>`;
   card.className='card';
   card.setAttribute('aria-haspopup','dialog');
   card.innerHTML=preview+`<div class="row"><div><span class="name">${escapeText(name)}</span><small>${escapeText(type)}${concept?' · Concept':''}</small></div><span class="launch"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg></span></div>`;
