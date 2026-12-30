@@ -207,6 +207,7 @@ small{color:var(--quiet);font-size:14px;line-height:20px}
 .key i{display:flex;align-items:center;gap:.5em;opacity:.8}
 .key i:before{content:"";width:1.25em;height:2px;background:var(--quiet)}
 .key i:first-child:before{background:var(--accent)}
+.key .alt:before{background:var(--text)}
 .gains{display:grid;gap:3cqw;margin-top:3cqw}
 .gains div{display:grid;grid-template-columns:1fr auto;gap:.5cqw}
 .gains i{grid-column:1/-1;height:1.2cqw;border-radius:2px;background:var(--quiet)}
@@ -359,9 +360,9 @@ const projects=[
  `<div class="panel"><div class="row"><b>IndoMacro</b><span>Forecast to 2030</span></div>Rupiah per US dollar, 2025<strong>16,478</strong><div class="key"><i>Actual</i><i>Forecast, 80% range</i></div>
  <svg viewBox="0 0 360 120"><path stroke="var(--line)" d="M0 40H360M0 80H360M0 120H360"/><path fill="var(--quiet)" fill-opacity=".3" d="M270 42 288 25 306 13 324 11 342 8 360 6 360 70 342 69 324 67 306 63 288 62Z"/><g fill="none" stroke-width="2" stroke-linejoin="round"><path stroke="var(--quiet)" d="M270 42 288 38 306 34 324 30 342 26 360 21"/><path stroke="var(--accent)" d="M0 110 18 113 36 107 54 97 72 84 90 70 108 71 126 70 144 62 162 63 180 59 198 62 216 57 234 53 252 47 270 42"/></g></svg></div>`,
  'https://github.com/albertwujaya/indomacro-forecast'],
- ['Customer Lifetime Value','Statistical modelling','Python · SciPy','Predicts how often customers will order again and what they are worth. The models are written from scratch. They came within 2% on simulated customers but fell 23% short on real retail orders, and the report shows where they miss.',
- `<div class="panel"><div class="row"><b>Repeat orders</b><span>Next 26 weeks</span></div>Real customers<strong>2,224</strong><div class="key"><i>Actual</i><i>Predicted</i></div>
- <svg viewBox="0 0 360 120"><path stroke="var(--line)" d="M0 40H360M0 80H360M0 120H360"/><g fill="none" stroke-width="2" stroke-linejoin="round"><path stroke="var(--quiet)" d="M0 112 51 107 103 99 154 93 206 83 257 77 309 64 360 16"/><path stroke="var(--accent)" d="M0 109 51 101 103 90 154 81 206 77 257 68 309 59 360 1"/></g></svg></div>`,
+ ['Customer Lifetime Value','Statistical modelling','Python · SciPy','Predicts how often customers will order again and what they are worth, with models written from scratch. On real retail orders the standard version predicted 23% too few. Adding a monthly pattern, after seeing that miss, cut it to about 1%. Spend is still predicted 22% too low.',
+ `<div class="panel"><div class="row"><b>Repeat orders</b><span>June to November</span></div>Real customers<strong>2,224</strong><div class="key"><i>Actual</i><i class="alt">With seasons</i><i>Standard</i></div>
+ <svg viewBox="0 0 360 120"><path stroke="var(--line)" d="M0 40H360M0 80H360M0 120H360"/><g fill="none" stroke-width="2" stroke-linejoin="round"><path stroke="var(--quiet)" d="M0 59 72 62 144 64 216 66 288 67 360 69"/><path stroke="var(--text)" d="M0 49 72 56 144 64 216 53 288 44 360 26"/><path stroke="var(--accent)" d="M0 54 72 62 144 64 216 51 288 49 360 6"/></g></svg></div>`,
  'https://github.com/albertwujaya/survival-clv-modeling'],
  ['Coffee Pricing','Causal inference','Python · statsmodels · LightGBM','Shops raise prices when demand is strong, which fools a simple regression into setting prices too high. In a simulated coffee market, causal models corrected this and raised profit by about 5%, against 2% for the simple regression.',
  `<div class="panel"><div class="row"><b>Coffee Pricing</b><span>Simulated market</span></div>Profit gain<strong>+5%</strong><div class="gains">${[['Simple regression',2.3],['Causal model',4.7],['Best possible',5.05]].map(([who,gain])=>`<div><span>${who}</span><span>${Math.round(gain)}%</span><i${who==='Causal model'?' class="spike"':''} style="width:${gain/5.05*100}%"></i></div>`).join('')}</div></div>`,
