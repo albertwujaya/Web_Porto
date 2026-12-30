@@ -367,6 +367,9 @@ const projects=[
  ['Coffee Pricing','Causal inference','Python · statsmodels · LightGBM','Shops raise prices when demand is strong, which fools a simple regression into setting prices too high. In a simulated coffee market, causal models corrected this and raised profit by about 5%, against 2% for the simple regression.',
  `<div class="panel"><div class="row"><b>Coffee Pricing</b><span>Simulated market</span></div>Profit gain<strong>+5%</strong><div class="gains">${[['Simple regression',2.3],['Causal model',4.7],['Best possible',5.05]].map(([who,gain])=>`<div><span>${who}</span><span>${Math.round(gain)}%</span><i${who==='Causal model'?' class="spike"':''} style="width:${gain/5.05*100}%"></i></div>`).join('')}</div></div>`,
  'https://github.com/albertwujaya/causal-price-elasticity-lab'],
+ ['Late Shipments','Machine learning','Python · LightGBM · Polars','Predicts which shipments will arrive late, using only what was known six hours after each one was created. Columns such as a late fee give the answer away, so an audit looks for them and training stops if one gets in. It runs on simulated shipments.',
+ `<div class="panel"><div class="row"><b>Leak audit</b><span>Simulated shipments</span></div>Leaks found in a planted test<strong>3</strong><div class="gains">${[['Late fee',.963],['Scan waiting time',.93],['Invoice total',.751]].map(([who,auc])=>`<div><span>${who}</span><span>${auc.toFixed(2)}</span><i${auc>.9?' class="spike"':''} style="width:${auc*100}%"></i></div>`).join('')}</div></div>`,
+ 'https://github.com/albertwujaya/logistics-sla-leak-detector'],
  ['Orbit','Finance dashboard','React · TypeScript','Import a CSV of transactions, in US dollars or rupiah, and see your balance over a month, a year or all time. A strip under the chart shows where that period sits in your full history. The file never leaves your browser.',
  `<div class="panel"><div class="row"><b>Orbit</b><span><i>Overview</i><i>Assets</i><i>Activity</i></span></div>Total balance<strong>$48,260</strong>
  <svg viewBox="0 0 360 120"><path stroke="var(--line)" d="M0 30H360M0 60H360M0 90H360"/><path fill="var(--accent)" fill-opacity=".14" d="M0 94 15 83 26 88 35 67 47 69 59 54 72 67 94 61 110 75 124 65 134 70 143 55 152 58 167 28 182 41 195 32 220 57 234 43 245 50 262 24 273 28 285 16 310 39 322 27 336 32 347 15 360 6V130H0"/>
@@ -395,7 +398,7 @@ function render(){
  items.forEach(({name,type,tools,description,style,concept,url,image})=>{
   const card=document.createElement('button');
   const art=projects[style][4];
-  const preview=`<div aria-hidden="true" class="preview ${['one','four','four','one','three','four','two'][style]}">${image?'<img alt="" loading="lazy">':art}</div>`;
+  const preview=`<div aria-hidden="true" class="preview ${['one','four','four','one','one','three','four','two'][style]}">${image?'<img alt="" loading="lazy">':art}</div>`;
   card.className='card';
   card.setAttribute('aria-haspopup','dialog');
   card.innerHTML=preview+`<div class="row"><div><span class="name">${escapeText(name)}</span><small>${escapeText(type)}${concept?' · Concept':''}</small></div><span class="launch"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg></span></div>`;
