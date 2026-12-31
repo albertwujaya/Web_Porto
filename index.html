@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Albert Wujaya (Han), aspiring data scientist and engineer</title>
-<meta name="description" content="Projects by Han, an aspiring data scientist and engineer: live dashboards, web apps and an online game.">
+<meta name="description" content="Projects by Han, an aspiring data scientist and engineer: live dashboards, web apps and games.">
 <link rel="canonical" href="https://albertwu.vercel.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -4 40 40'%3E%3Cpath fill='%23FFBA00' d='M8 1h8l-3 11h10l3-11h8l-8 30h-8l3-12H11L8 31H0Z'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://albertwu.vercel.app/">
 <meta property="og:title" content="Albert Wujaya (Han), aspiring data scientist and engineer">
-<meta property="og:description" content="Projects by Han, an aspiring data scientist and engineer: live dashboards, web apps and an online game.">
+<meta property="og:description" content="Projects by Han, an aspiring data scientist and engineer: live dashboards, web apps and games.">
 <meta property="og:image" content="https://albertwu.vercel.app/images/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -352,7 +352,7 @@ const fields=[
  {t:"Causal inference",d:"Measuring how price really affects sales in a simulated coffee market, then finding more profitable prices",k:["statsmodels","pandas","LightGBM"]},
  {t:"Data visualisation",d:"Orbit charts your balance over time, and Pulse charts every Premier League goal by the minute",k:["React","TypeScript","JavaScript"]},
  {t:"Backend and databases",d:"Attendance records and Excel reports in Absensi Dokter, and the server that runs the shared world in Project Genesis",k:["PHP","MariaDB","Node.js","SQLite"]},
- {t:"Games and 3D",d:"Project Genesis, an online action RPG that began in the browser and now runs in Godot",k:["Godot","Three.js","Blender"]}
+ {t:"Games and 3D",d:"Project Genesis, an online action RPG that began in the browser and now runs in Godot, and Kelontong Tycoon, a shop game in pixel art",k:["Godot","Three.js","Blender"]}
 ];
 $('#skills').innerHTML=fields.map((field,i)=>`<details ${i===0?'open':''}><summary>${field.t}</summary><p>${field.d}</p><div class="tags">${field.k.join(' · ')}</div></details>`).join('');
 const projects=[
@@ -381,6 +381,7 @@ const projects=[
  ['Absensi Dokter','Attendance system','PHP · MariaDB','A web app, in Indonesian, that records when doctors start and finish their clinic hours. It produces daily, weekly and monthly reports with Excel export, and every correction needs a reason and keeps the original times. Built with another developer.',
  `<div class="panel"><div class="row"><b>Absen hari ini</b><span>09:42</span></div><div class="roster">${[['dr. Ratna Wijaya','07:56','Tepat waktu'],['dr. Bima Santoso','08:14','Terlambat'],['dr. Sari Lestari','08:58','Tepat waktu'],['dr. Yoga Pratama','','Belum absen']].map(([who,time,state])=>`<div${state==='Terlambat'?' class="late"':''}><span>${who}</span><span>${time}</span><span>${state}</span></div>`).join('')}</div></div>`,
  'https://github.com/rahif123/absensi-dokter'],
+ ['Kelontong Tycoon','Shop management game','TypeScript · React · Canvas','A pixel art browser game, in Indonesian, about running a neighbourhood shop. Each morning you order stock, set prices and choose how much credit to allow, then watch customers come and go. Do well and you move from a front porch to a proper shop, then open a second one. Still in development.','<img src="images/kelontong.webp" alt="" loading="lazy">'],
  ['Project Genesis','Online action RPG','Godot · Node.js · Blender','A dark fantasy world where three factions fight over castles, towns and trade routes. You pick one of six races, ride between towns and take on quests and dungeons. A Node.js server runs the shared world and a Godot client draws it. Still in development.','<img src="images/genesis.webp" alt="" loading="lazy">']
 ];
 const samples=projects.map(([name,type,tools,description,,url],style)=>({name,type,tools,description,style,url}));
@@ -398,7 +399,7 @@ function render(){
  items.forEach(({name,type,tools,description,style,concept,url,image})=>{
   const card=document.createElement('button');
   const art=projects[style][4];
-  const preview=`<div aria-hidden="true" class="preview ${['one','four','four','one','one','three','four','two'][style]}">${image?'<img alt="" loading="lazy">':art}</div>`;
+  const preview=`<div aria-hidden="true" class="preview ${['one','four','four','one','one','three','four','two','two'][style]}">${image?'<img alt="" loading="lazy">':art}</div>`;
   card.className='card';
   card.setAttribute('aria-haspopup','dialog');
   card.innerHTML=preview+`<div class="row"><div><span class="name">${escapeText(name)}</span><small>${escapeText(type)}${concept?' · Concept':''}</small></div><span class="launch"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg></span></div>`;
